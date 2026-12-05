@@ -25,6 +25,13 @@ export default defineNuxtConfig({
       viewport: 'width=device-width, initial-scale=1',
       script: [
         {
+          // Google Consent Mode v2 — must run BEFORE GTM. Analytics storage is
+          // denied until the visitor accepts in the cookie banner. Reads the
+          // same localStorage key as app/composables/useCookieConsent.ts.
+          innerHTML: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var g='denied';try{if(localStorage.getItem('br_cookie_consent')==='granted')g='granted'}catch(e){}gtag('consent','default',{analytics_storage:g,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});`,
+          tagPosition: 'head',
+        },
+        {
           // Google Tag Manager — must be as high as possible in <head>
           innerHTML: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P78KHX28');`,
           tagPosition: 'head',

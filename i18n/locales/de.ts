@@ -30,6 +30,14 @@ export default {
     schedule: 'ÖFFNUNGSZEITEN',
     contacts: 'KONTAKT',
     social: 'FOLGT UNS',
+    cookieSettings: 'Cookie-Einstellungen',
+  },
+  cookies: {
+    tag: 'Cookies',
+    text: 'Wir verwenden nur technisch notwendige Cookies und, mit deiner Zustimmung, Analyse-Cookies, um die Nutzung der Website zu verstehen und sie zu verbessern. Keine Werbung.',
+    accept: 'Akzeptieren',
+    reject: 'Ablehnen',
+    close: 'Schließen und ablehnen',
   },
   schedule: {
     closed: 'Geschlossen',
