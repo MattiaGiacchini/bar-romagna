@@ -30,6 +30,14 @@ export default {
     schedule: 'HORAIRES',
     contacts: 'CONTACTS',
     social: 'SUIVEZ-NOUS',
+    cookieSettings: 'Préférences cookies',
+  },
+  cookies: {
+    tag: 'Cookies',
+    text: 'Nous utilisons uniquement des cookies techniques et, avec votre accord, des cookies d\'analyse pour comprendre l\'utilisation du site et l\'améliorer. Aucune publicité.',
+    accept: 'Accepter',
+    reject: 'Refuser',
+    close: 'Fermer et refuser',
   },
   schedule: {
     closed: 'Fermé',

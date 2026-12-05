@@ -7,6 +7,7 @@ import { useSchedule } from '@/composables/useSchedule'
 const { t, locale, locales, setLocale } = useI18n()
 const { displaySchedule } = useSchedule(barSchedules)
 const analytics = useAnalytics()
+const { openBanner: openCookieBanner } = useCookieConsent()
 
 // Inject hreflang alternate links, canonical, og:locale and html[lang] dynamically
 // based on the active locale. addSeoAttributes:true also sets og:locale.
@@ -64,6 +65,7 @@ const switchLocale = (code: string) => {
 <template>
   <div class="app-layout">
     <CommonSnowfall />
+    <CommonCookieBanner />
 
     <!-- ============================================ -->
     <!-- HEADER -->
@@ -273,6 +275,12 @@ const switchLocale = (code: string) => {
             </div>
           </div>
 
+        </div>
+
+        <div class="footer-bottom">
+          <button type="button" class="footer-cookie-link" @click="openCookieBanner">
+            {{ t('footer.cookieSettings') }}
+          </button>
         </div>
       </div>
     </footer>
@@ -700,5 +708,27 @@ const switchLocale = (code: string) => {
 
 .social-link {
   text-decoration: none;
+}
+
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-cookie-link {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: white;
+  opacity: 0.7;
+  font-size: 0.8125rem;
+  transition: all 0.2s ease;
+
+  &:hover {
+    opacity: 1;
+    color: var(--p-orange-400);
+  }
 }
 </style>

@@ -1,8 +1,18 @@
 import { defineNuxtPlugin } from '#app'
 import posthog from 'posthog-js'
+import { readStoredConsent } from '@/composables/useCookieConsent'
 
 export default defineNuxtPlugin(nuxtApp => {
     const runtimeConfig = useRuntimeConfig()
+
+    // ── Cookie consent (GDPR / Garante Privacy) ──
+    // Until the visitor accepts, PostHog is opted out and keeps everything in
+    // memory: no cookies, no localStorage, nothing sent. The banner
+    // (CommonCookieBanner) flips this at runtime via useCookieConsent().
+    const consent = readStoredConsent()
+    const granted = consent === 'granted'
+    useState('cookie-consent', () => null).value = consent
+    useState('cookie-banner-open', () => false).value = consent === null
 
     const posthogClient = posthog.init(runtimeConfig.public.posthogPublicKey, {
         api_host: runtimeConfig.public.posthogHost,
@@ -13,6 +23,9 @@ export default defineNuxtPlugin(nuxtApp => {
         // Public site with no login: create a person profile for every
         // visitor so anonymous journeys are analysable end-to-end.
         person_profiles: 'always',
+
+        persistence: granted ? 'localStorage+cookie' : 'memory',
+        opt_out_capturing_by_default: !granted,
 
         // ── Autocapture (clicks, inputs, form submits, rage & dead clicks) ──
         autocapture: true,
@@ -34,7 +47,7 @@ export default defineNuxtPlugin(nuxtApp => {
         capture_exceptions: true,
 
         // ── Session replay ──
-        disable_session_recording: false,
+        disable_session_recording: !granted,
         enable_recording_console_log: true,
         session_recording: {
             // Privacy: mask what users type. There are no meaningful forms on
