@@ -100,6 +100,12 @@ export default {
     countdown: {
       days: 'giorni', hours: 'ore', minutes: 'min', seconds: 'sec', until: 'al prossimo evento',
     },
+    christmas: {
+      tag: 'Natale {year}',
+      title: 'Buone feste\nda Bar Romagna!',
+      text: 'Babbo Natale è arrivato anche quest\'anno! Passa a trovarci per un caffè caldo, una cioccolata o un brindisi: Nadia e Mattia vi aspettano per festeggiare insieme.',
+      alt: 'Nadia e Mattia con Babbo Natale davanti al Bar Romagna',
+    },
     about: {
       tag: 'La nostra storia',
       title: 'Una famiglia,\nun bar.',
