@@ -91,6 +91,12 @@ export default {
       serata: 'Evening',
       serataDesc: 'Music, games and good company. The evening starts at Bar Romagna.',
     },
+    christmas: {
+      tag: 'Christmas {year}',
+      title: 'Happy holidays\nfrom Bar Romagna!',
+      text: 'Santa has arrived again this year! Drop by for a warm coffee, a hot chocolate or a toast: Nadia and Mattia can\'t wait to celebrate with you.',
+      alt: 'Nadia and Mattia with Santa in front of Bar Romagna',
+    },
     about: {
       tag: 'Our story',
       title: 'One family,\none bar.',

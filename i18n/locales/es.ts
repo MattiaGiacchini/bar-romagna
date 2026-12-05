@@ -91,6 +91,12 @@ export default {
       serata: 'Velada',
       serataDesc: 'Música, juegos y buena compañía. La noche empieza en el Bar Romagna.',
     },
+    christmas: {
+      tag: 'Navidad {year}',
+      title: '¡Felices fiestas\ndesde Bar Romagna!',
+      text: '¡Papá Noel ha llegado también este año! Pásate a tomar un café calentito, un chocolate o un brindis: Nadia y Mattia os esperan para celebrarlo juntos.',
+      alt: 'Nadia y Mattia con Papá Noel frente al Bar Romagna',
+    },
     about: {
       tag: 'Nuestra historia',
       title: 'Una familia,\nun bar.',

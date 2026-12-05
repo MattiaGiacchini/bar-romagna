@@ -42,6 +42,9 @@ const statusText = computed(() => {
   return open ? `${t('home.status.closedUntil')} ${open}` : barStatus.value.label
 })
 
+// ── Christmas section (same server-side calendar as the snow) ─
+const isXmas = useSnowSeason()
+
 // ── Next event ───────────────────────────────────────────────
 const nextEvent = computed(() => upcomingEvents[0] ?? null)
 
@@ -74,6 +77,8 @@ const galleryMedia = computed<MediaItem[]>(() =>
     <HomeHero :status="barStatus" />
 
     <HomeStatusBand :status="barStatus" :status-text="statusText" :hours="todaySchedule?.hours ?? '—'" />
+
+    <CommonRevealOnScroll v-if="isXmas"><HomeChristmas /></CommonRevealOnScroll>
 
     <CommonRevealOnScroll><HomeMoments /></CommonRevealOnScroll>
 

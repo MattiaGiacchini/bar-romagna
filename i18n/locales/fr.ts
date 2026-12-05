@@ -91,6 +91,12 @@ export default {
       serata: 'Soirée',
       serataDesc: 'Musique, jeux et bonne compagnie. La soirée commence au Bar Romagna.',
     },
+    christmas: {
+      tag: 'Noël {year}',
+      title: 'Joyeuses fêtes\nde Bar Romagna !',
+      text: 'Le Père Noël est de retour cette année ! Passe prendre un café bien chaud, un chocolat ou trinquer avec nous : Nadia et Mattia vous attendent pour fêter ensemble.',
+      alt: 'Nadia et Mattia avec le Père Noël devant le Bar Romagna',
+    },
     about: {
       tag: 'Notre histoire',
       title: 'Une famille,\nun bar.',

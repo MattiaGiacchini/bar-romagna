@@ -63,6 +63,7 @@ const switchLocale = (code: string) => {
 
 <template>
   <div class="app-layout">
+    <CommonSnowfall />
 
     <!-- ============================================ -->
     <!-- HEADER -->
