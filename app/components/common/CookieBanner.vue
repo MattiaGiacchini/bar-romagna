@@ -13,7 +13,10 @@ const { bannerOpen, accept, reject } = useCookieConsent()
           <i class="pi pi-times" />
         </button>
         <span class="cb-tag">{{ t('cookies.tag') }}</span>
-        <p class="cb-p">{{ t('cookies.text') }}</p>
+        <p class="cb-p">
+          {{ t('cookies.text') }}
+          <NuxtLink to="/privacy" class="cb-link">{{ t('cookies.more') }}</NuxtLink>
+        </p>
         <div class="cb-actions">
           <Button :label="t('cookies.reject')" severity="primary" outlined size="small" @click="reject" />
           <Button :label="t('cookies.accept')" severity="primary" size="small" @click="accept" />
@@ -74,6 +77,12 @@ const { bannerOpen, accept, reject } = useCookieConsent()
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--p-text-muted-color);
+}
+
+.cb-link {
+  color: var(--p-primary-color);
+  white-space: nowrap;
+  &:hover { color: var(--p-orange-500); }
 }
 
 .cb-actions {
