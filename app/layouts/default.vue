@@ -7,6 +7,8 @@ import { useSchedule } from '@/composables/useSchedule'
 const { t, locale, locales, setLocale } = useI18n()
 const { displaySchedule } = useSchedule(barSchedules)
 const analytics = useAnalytics()
+// On the error page the content stretches to fill the space between header and footer.
+const nuxtError = useError()
 const { openBanner: openCookieBanner } = useCookieConsent()
 
 // Inject hreflang alternate links, canonical, og:locale and html[lang] dynamically
@@ -192,7 +194,7 @@ const switchLocale = (code: string) => {
     <!-- ============================================ -->
     <!-- MAIN CONTENT -->
     <!-- ============================================ -->
-    <main class="app-main">
+    <main class="app-main" :class="{ 'app-main--fill': nuxtError }">
       <div class="main-content">
         <slot />
       </div>
@@ -278,6 +280,9 @@ const switchLocale = (code: string) => {
         </div>
 
         <div class="footer-bottom">
+          <NuxtLink to="/privacy" class="footer-cookie-link">
+            {{ t('footer.privacy') }}
+          </NuxtLink>
           <button type="button" class="footer-cookie-link" @click="openCookieBanner">
             {{ t('footer.cookieSettings') }}
           </button>
@@ -594,6 +599,19 @@ const switchLocale = (code: string) => {
   }
 }
 
+// Error page: main + its content become flex columns so the page can grow
+// to fill the viewport (header + body + footer >= 100vh).
+.app-main--fill {
+  display: flex;
+  flex-direction: column;
+
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
 // ============================================
 // FOOTER
 // ============================================
@@ -711,6 +729,9 @@ const switchLocale = (code: string) => {
 }
 
 .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
   margin-top: 2rem;
   padding-top: 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -724,6 +745,7 @@ const switchLocale = (code: string) => {
   color: white;
   opacity: 0.7;
   font-size: 0.8125rem;
+  text-decoration: none;
   transition: all 0.2s ease;
 
   &:hover {

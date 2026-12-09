@@ -115,6 +115,7 @@ export default defineNuxtConfig({
       { loc: '/menu',     priority: 0.9, changefreq: 'monthly' },
       { loc: '/events',   priority: 0.8, changefreq: 'weekly'  },
       { loc: '/contacts', priority: 0.7, changefreq: 'monthly' },
+      { loc: '/privacy',  priority: 0.2, changefreq: 'yearly'  },
     ],
     // Dynamic source: one URL per event (see server/api/__sitemap__/urls.ts)
     sources: [
