@@ -30,9 +30,9 @@ export const barSchedules = {
   // Special dates (override weekly schedule)
   // Use 'YYYY-MM-DD' for specific year or 'MM-DD' for recurring yearly
   special: {
-    '2026-12-25': { open: 06:00, close: 11:30, name: 'Natale' }, // Christmas - Closed
-    '2026-12-26': { open: 06:00, close: 12:00, name: 'Santo Stefano' }, // Santo Stefano - Closed
-    '2027-01-01': { open: 06:00, close: 12:00, name: 'Capodanno' }, // New Year - Closed
+    '2026-12-25': { open: '06:00', close: '11:30', name: 'Natale' }, // Christmas - Closed
+    '2026-12-26': { open: '06:00', close: '12:00', name: 'Santo Stefano' }, // Santo Stefano - Closed
+    '2027-01-01': { open: '06:00', close: '12:00', name: 'Capodanno' }, // New Year - Closed
     //'01-06': { open: '06:00', close: '13:00', name: 'Epifania' }, // Epifania - Special hours
     // Add more special dates as needed
     // Example for specific year: '2025-12-24': { open: '05:00', close: '15:00', name: 'Vigilia di Natale' }
